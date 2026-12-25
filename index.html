@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Draw with the tip of your index finger and change tools by voice. A browser port of Kunal Sachdev’s Air Canvas.">
+<title>Air Canvas</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{background:black;display:grid;place-items:center;margin:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+main{position:relative;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9}
+canvas,video{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#ink{touch-action:none;cursor:crosshair;pointer-events:auto}
+#ink:focus{outline:none}
+#preview{mix-blend-mode:plus-lighter}
+aside{position:absolute;right:0;top:0;width:15.625%;aspect-ratio:4/3;background:#000;pointer-events:none}
+video{transform:scaleX(-1);object-fit:fill}
+output{position:absolute;bottom:5%;width:100%;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#bcbcbc;pointer-events:none;padding:0 1rem;text-shadow:0 1px 3px black}
+</style>
+<script src="./draw.js" defer></script>
+</head>
+<body>
+<main>
+<canvas id="ink" tabindex="0" width="1280" height="720" aria-label="Air Canvas. Tap or press Enter to start the camera and voice. Drag to draw without them. Press Q to stop."></canvas>
+<canvas id="preview" width="1280" height="720" aria-hidden="true"></canvas>
+<aside hidden><video muted playsinline></video><canvas id="hand" width="200" height="150" aria-hidden="true"></canvas></aside>
+<output>Tap to start camera and voice · Drag to draw without them</output>
+<input type="file" accept="image/*" hidden>
+</main>
+</body>
+</html>
